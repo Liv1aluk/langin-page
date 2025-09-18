@@ -1,0 +1,300 @@
+-------------------------------HTML------------------------------
+EXEMPLO DE ATIVIDADE
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Meu Site com Cor Favorita</title>
+
+    <style>
+        body {
+            transition: background-color 0.5s;
+        }
+        /* tempo de transição */
+
+        .azul {
+            background-color: lightblue;
+        }
+
+        .verde {
+            background-color: lightgreen;
+        }
+
+        .amarelo {
+            background-color: lightyellow;
+        }
+        /* cores que irao mudar */
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Escolha sua cor favorita para o site!</h1>
+
+    <button onclick="mudarCor('azul')">Azul</button>
+
+    <button onclick="mudarCor('verde')">Verde</button>
+
+    <button onclick="mudarCor('amarelo')">Amarelo</button>
+
+    <button onclick="resetarCor()">Resetar Cor</button>
+    <!-- botoes do site e seus linkis para mudar a cor -->
+
+    <script>
+
+        // Função para mudar e guardar a cor
+
+        function mudarCor(cor) {
+
+            document.body.className = cor; // Aplica a classe da cor
+
+            localStorage.setItem('corFavoritaDoUsuario', cor); // Guarda no cofre duradouro
+
+            console.log('Cor ' + cor + ' guardada no localStorage!');
+
+        }
+
+        // Função para resetar e limpar a cor
+
+        function resetarCor() {
+
+            document.body.className = ''; // Remove a classe da cor
+
+            localStorage.removeItem('corFavoritaDoUsuario'); // Remove do cofre
+
+            console.log('Cor resetada e removida do localStorage!');
+
+        }
+
+        // Ao carregar a página, vamos ver se tem cor guardada!
+
+        window.onload = function () {
+
+            const corSalva = localStorage.getItem('corFavoritaDoUsuario');
+
+            if (corSalva) {
+
+                document.body.className = corSalva;
+
+                console.log('Cor ' + corSalva + ' recuperada do localStorage!');
+
+            } else {
+
+                console.log('Nenhuma cor favorita encontrada no localStorage.');
+
+            }
+
+        };
+
+    </script>
+
+</body>
+
+</html>
+
+CONTADOR DE VISITANTES
+Contador de Visitas Simples:
+
+Crie uma página que, toda vez que for carregada, incremente um número e o exiba na tela (ex: "Você visitou esta página X
+vezes").
+Use localStorage para guardar esse contador para que ele persista entre as visitas.
+Adicione um botão "Resetar contador".
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contador de visitantes</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Contador de Visitantes</h1>
+    <p id="contador"></p>
+    <button id="resetar">Resetar contador</button>
+
+    <script>
+        // Recupera o contador do localStorage ou inicializa com 0
+        let contador = localStorage.getItem('contador') ? parseInt(localStorage.getItem('contador')) : 0;
+
+        // Incrementa o contador
+        contador++;
+        localStorage.setItem('contador', contador);
+
+        // Exibe o contador na tela
+        document.getElementById('contador').textContent = `Você visitou esta página ${contador} vezes.`;
+
+        // Função para resetar o contador
+        document.getElementById('resetar').addEventListener('click', () => {
+            localStorage.setItem('contador', 0);
+            document.getElementById('contador').textContent = `Você visitou esta página 0 vezes.`;
+        });
+    </script>
+
+</body>
+
+</html>
+LEMBRETE DE TEMPO
+Lembrete Temporário:
+
+Crie um campo de texto (<input type="text">) e um botão "Salvar Lembrete".
+Quando o botão for clicado, salve o texto do input no sessionStorage.
+Ao recarregar a página (na mesma aba), o campo de texto deve ser preenchido com o lembrete salvo. Se fechar a aba e
+abrir de novo, o lembrete não deve estar lá.
+Mostre uma mensagem "Lembrete: [texto do lembrete]" se houver algo salvo.
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lembrete De Tempo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        input {
+            padding: 10px;
+            font-size: 16px;
+            width: 300px;
+        }
+
+        button {
+            margin-left: 10px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        p {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Lembrete Temporário</h1>
+    <input type="text" id="lembrete" placeholder="Digite seu lembrete">
+    <button id="salvar">Salvar Lembrete</button>
+    <p id="mensagem"></p>
+
+    <script>
+        // Recupera o lembrete do sessionStorage ao carregar a página
+        const lembreteSalvo = sessionStorage.getItem('lembrete');
+        if (lembreteSalvo) {
+            sessionStorage.setItem('lembrete').value = lembreteSalvo;
+            document.getElementById('mensagem').textContent = `Lembrete: ${lembreteSalvo}`;
+        }
+        // Salva o lembrete no sessionStorage ao clicar no botão
+        document.getElementById('salvar').addEventListener('click', () => {
+            const lembrete = document.getElementById('lembrete').value;
+            sessionStorage.setItem('lembrete', lembrete);
+            document.getElementById('mensagem').textContent = `Lembrete: ${lembrete}`;
+        });
+    </script>
+
+</body>
+
+</html>
+
+
+-------------------------------ATIVIDADES DE PESQUISA E ANALISE------------------------------
+
+O Detetive de Dependências:
+
+Imagine que você tem um arquivo app.js que importa um utils.js e um header.js. O header.js, por sua vez, importa um logo.svg.
+Desenhe (ou descreva) como o Webpack construiria o "grafo de dependências" a partir de app.js. Quais loaders ele poderia precisar para cada tipo de arquivo?
+
+
+-ANALISE-
+O Webpack analisa o seu arquivo de entrada primeiro, e depois, suas dependências, isso cria o grafo(a estrutura que respresenta as conexoes entre os objetos) que conecta todos os arquivos para o bunble(arquivo que contem todo o código e recursos para a eecutar a aplicação do Webpack) final.
+Por tanto:
+    >app.js
+       Importa utils.js.
+        Importa header.js.
+    
+    >utils.js
+        Sendo um arquivo simples(nesse caso) ele nao tera dependências adicionais.
+    
+    >header
+        Importa logo.svg.
+
+    >logo.svg
+        Um arquivo estatico que sera processado.
+
+-GRAFO DE DEPENDÊNCIAS-
+
+    >app.js
+        |--utils.js
+        |--header.js
+            |--logo.svg
+
+-LOADERS NESSESARIOS-
+>javaScript
+    >bebel-loader. Trasnpila o codigo js e o deicha com compatibilidade com navegadores antigos.
+
+>SVG
+    >file-loader. copia o arquivo para o diretorio de saida e retorna o caminho .
+    >url-loader. embute o conteudo do svg como uma base64 no budle(arquivo convertido para uma string codificada em Base64 e incluido diretamente no final gorado peo Webpack), dependendo do tamanho do arquivo .
+*A Base64 é uma forma de representar dados binarios (imagens ou arquivos) em texto.
+
+Para cada tarefa abaixo, diga se ela seria mais provavelmente responsabilidade de um Loader ou de um Plugin no Webpack:
+a) Minificar o código JavaScript final. --Plugin--
+    Ocorre após  o prissesamento dos arquivos, utilisado para realisar uma tarefa no Webpack.
+
+b) Converter um arquivo .scss para .css. --Loader--
+    Transformar arquivos durante o processo de build, sass-loader é usado para converter arquivos .scss em .css.
+
+c) Copiar arquivos da pasta public para a pasta de build. --Plugin--
+    É usado para manipular arquivos fora do fluxo de dependencias(copiar um arquivo de uma pasta para outra).
+
+d) Permitir que você escreva import './meuEstilo.css'; dentro de um arquivo JavaScript. --Loader--
+    Permite que os arquivos .css sejam importados diretamente em arquivos js, entegrados ao grafo de dependencias.
+
+e) Gerar um arquivo manifest.json com a lista de todos os assets. --Plugin--
+    Gera um arquivo adicional, o manifest.json, que lista os assets gerados pelo Webpack.
+
+
+*Loaders: Transformam arquivos durante o processo de build (ex.: .scss para .css, importar .css em JS).
+*Plugins: Realizam tarefas adicionais ou pós-processamento (ex.: minificação, cópia de arquivos, geração de manifestos).
+
+Por Que Empacotar?
+
+Explique com suas palavras, usando uma analogia (diferente da do LEGO, se quiser!), por que "empacotar" (bundling) múltiplos arquivos JavaScript em um só (ou poucos) é geralmente bom para o desempenho de um site.
+
+Empacotar os aquivos é como organizar todas as ferramentas necessárias para um trabalho em uma unica caixa de ferramentas em vez de espalha-las pela mesa.
+
+--EXEMPLO--
+Imagine a construçao de algo:
+Ao constuir se utilisa ferramentas, como o martelo, chave de fenda e pregos. se cada ferramenta estiver em um lugar diferente, seria nessesario perder tempo e energia indo atras delas. porem, se todas as ferramentas estiverem em uma unica caxa, o acesso seria rapido e eficiente a tudo o que precisa.
+
+Nesse contexto:
+    >Sem empacotamento: o navegador precisa fazer várias requisições pra buscar cada arquivo js individualmente, o que aumenta o tempo de carregamento e pode causar atrasos.
+    >Com empacotamento: o navegador faz uma unica requisição para carregar todos os arquivos nessesarios de uma só vez, redusindo o numero de conexoes e acelerando o carregamento.
+
+No desempenho:
+    >Havera menos requisiçoes de http, o que redus a sobrecarga de comunicação entre o navegador e o servidor.
+    >Tera um carregamento mais rapido.
+    >A organisação facilita o gerenciamento e distribuiçao dos arquivos.

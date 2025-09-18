@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jornada Cósmica 2025: Rumo às Estrelas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <img src="img/logo.png" alt="Logo Jornada Cósmica 2025" />
+            <span>Jornada Cósmica 2025</span>
+        </div>
+
+
+        <button id="hamburger-btn" class="hamburger-btn" aria-label="Abrir menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav id="nav-menu">
+            <ul>
+                <li><a href="#hero">Início</a></li>
+                <li><a href="#agenda">Agenda</a></li>
+                <li><a href="#palestrantes">Palestrantes</a></li>
+                <li><a href="#inscricao">Inscrição</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section id="hero" class="hero">
+            <h1>Jornada Cósmica 2025: Rumo às Estrelas.</h1>
+            <p>Explore as fronteiras do universo com os maiores especialistas em astronomia e tecnologia espacial.</p>
+        </section>
+
+        <section id="agenda">
+            <div class="agenda-header">
+                <h2>Agenda</h2>
+                <div class="contagem">
+                    <h3>Faltam para o próximo evento</h3>
+                    <div class="timer">
+                        <div class="time-box">
+                            <span id="dias">00</span>
+                            <small>Dias</small>
+                        </div>
+                        <div class="time-box">
+                            <span id="horas">00</span>
+                            <small>Horas</small>
+                        </div>
+                        <div class="time-box">
+                            <span id="minutos">00</span>
+                            <small>Minutos</small>
+                        </div>
+                        <div class="time-box">
+                            <span id="segundos">00</span>
+                            <small>Segundos</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <ul class="agenda-list"></ul>
+        </section>
+
+        <section id="palestrantes">
+            <h2>Palestrantes</h2>
+            <div class="cards">
+                <div class="card">
+                    <img src="img/alex.jpg" alt="Dr. Elara Vance">
+                    <span>Dr. Elara Vance</span>
+                </div>
+                <div class="card">
+                    <img src="img/lara.jpg" alt="Comandante Leo Santos">
+                    <span>Cmdt. Leo Santos</span>
+                </div>
+                <div class="card">
+                    <img src="img/davi.jpg" alt="Dra. Sofia Chen">
+                    <span>Dra. Sofia Chen</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="inscricao">
+            <h2>Inscreva-se</h2>
+            <div class="planos-box">
+                <div class="plano">
+                    <h1>Explorador</h1>
+                    <p>Acesso limitado à agenda e palestras.</p>
+                    <ul>
+                        <li>Visualização da agenda</li>
+                        <li>Acesso a 1 palestra ao vivo</li>
+                        <li>Sem certificado</li>
+                    </ul>
+                    <a href="#" class="cta-btn open-modal-btn">Selecionar Plano</a>
+                </div>
+                <div class="plano destaque">
+                    <h1>Astronauta</h1>
+                    <p>R$ 49,90/mês</p>
+                    <ul>
+                        <li>Acesso completo às palestras</li>
+                        <li>Certificado de participação</li>
+                        <li>Conteúdos exclusivos</li>
+                        <li>Sessões de Q&A</li>
+                    </ul>
+                    <a href="#" class="cta-btn open-modal-btn">Assinar Agora</a>
+                </div>
+                <div class="plano">
+                    <h1>Comandante</h1>
+                    <p>R$ 588,00/ano</p>
+                    <ul>
+                        <li>Todos os benefícios do Astronauta</li>
+                        <li>Acesso a workshops exclusivos</li>
+                        <li>Kit de boas-vindas</li>
+                    </ul>
+                    <a href="#" class="cta-btn open-modal-btn">Assinar Plano Anual</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="previsao-tempo">
+            <h2>Previsão do Tempo em São Paulo</h2>
+            <div id="weather-container" class="weather-container">
+                <p id="weather-loading">Carregando previsão do tempo...</p>
+                <div id="weather-info" class="weather-info" style="display: none;">
+                    <span id="weather-icon"></span>
+                    <span id="weather-temp"></span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <footer>
+        <div class="social">
+            <a href="https://www.instagram.com" target="_blank">Instagram</a>
+            <a href="https://www.linkedin.com" target="_blank">LinkedIn</a>
+            <a href="https://www.twitter.com" target="_blank">Twitter</a>
+        </div>
+        <div class="contact">
+            <p>Contato: contato@jornadacosmica.com</p>
+        </div>
+        <p>&copy; 2025 Jornada Cósmica.</p>
+    </footer>
+
+    <div id="inscricao-modal" class="modal-backdrop">
+        <div class="modal-content">
+            <button class="close-modal-btn">&times;</button>
+            <h2>Faça sua Inscrição</h2>
+            <form id="form-inscricao" class="form-inscricao" novalidate>
+                <div class="form-group">
+                    <label for="nome">Nome Completo</label>
+                    <input type="text" id="nome" name="nome" placeholder="Digite seu nome completo" required>
+                    <div class="error-message" id="nome-error"></div>
+                </div>
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" placeholder="seu.email@exemplo.com" required>
+                    <div class="error-message" id="email-error"></div>
+                </div>
+                <div class="form-group-checkbox">
+                    <input type="checkbox" id="termos" name="termos" required>
+                    <label for="termos">Concordo com os <a href="#" target="_blank">termos e condições</a>.</label>
+                    <div class="error-message" id="termos-error"></div>
+                </div>
+                <button type="submit" id="submit-btn" class="cta-btn" disabled>Enviar Inscrição</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
